@@ -60,6 +60,10 @@ Console.WriteLine("\n>>> Итоговый список дел <<<\n");
 Console.WriteLine($"Количество задач: {tasks.Count}");
 PrintTasks(tasks);
 
+Console.Write("\nВведите название задачи для подсчёта совпадений: ");
+string countTitle = Console.ReadLine() ?? "";
+Console.WriteLine($"Количество совпадений: {CountTask(tasks, countTitle)}");
+
 bool InsertTaskSafe(List<string> tasks, int index, string title)
 {
     if (index < 0 || index > tasks.Count)
@@ -94,4 +98,19 @@ bool RemoveTaskAtSafe(List<string> tasks, int index)
 
     tasks.RemoveAt(index);
     return true;
+}
+
+int CountTask(List<string> tasks, string title)
+{
+    int matches = 0;
+
+    foreach (string item in tasks)
+    {
+        if (item == title)
+        {
+            matches++;
+        }
+    }
+
+    return matches;
 }
