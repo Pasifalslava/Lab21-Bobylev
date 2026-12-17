@@ -1,17 +1,64 @@
 ﻿using System.Collections.Generic;
 
-List<string> tasks = new List<string> { "Код", "Тест", "Код" };
-tasks.Add("Отчёт");
-InsertTaskSafe(tasks, 1, "План");
+Console.Write("Сколько задач добавить сначала: ");
+int count = Convert.ToInt32(Console.ReadLine());
+
+List<string> tasks = new List<string>();
+
+for (int i = 0; i < count; i++)
+{
+    Console.Write($"Задача {i + 1}: ");
+    string title = Console.ReadLine() ?? "";
+    tasks.Add(title);
+}
+
+Console.WriteLine("\nИсходный список:");
 PrintTasks(tasks);
 
-tasks.Remove("Код");
-RemoveTaskAtSafe(tasks, 1);
-Console.WriteLine("После удалений:");
-PrintTasks(tasks);
+Console.Write("\nНовая задача для добавления в конец: ");
+string newTask = Console.ReadLine() ?? "";
+tasks.Add(newTask);
+Console.WriteLine("Задача добавлена");
 
-int index = tasks.IndexOf("Код");
-Console.WriteLine(index >= 0 ? $"Первый индекс: {index}" : "Задача не найдена");
+Console.Write("\nЗадача для вставки: ");
+string insertTitle = Console.ReadLine() ?? "";
+Console.Write("Индекс вставки: ");
+int insertIndex = Convert.ToInt32(Console.ReadLine());
+
+Console.WriteLine(InsertTaskSafe(tasks, insertIndex, insertTitle)
+    ? "Задача вставлена"
+    : "Недопустимый индекс вставки");
+
+Console.Write("\nНазвание задачи для удаления: ");
+string removeTitle = Console.ReadLine() ?? "";
+
+Console.WriteLine(tasks.Remove(removeTitle)
+    ? "Первое совпадение удалено"
+    : "Задача не найдена");
+
+Console.Write("\nИндекс задачи для удаления: ");
+int removeIndex = Convert.ToInt32(Console.ReadLine());
+
+Console.WriteLine(RemoveTaskAtSafe(tasks, removeIndex)
+    ? "Задача по индексу удалена"
+    : "Недопустимый индекс удаления");
+
+Console.Write("\nНазвание задачи для поиска: ");
+string searchTitle = Console.ReadLine() ?? "";
+int foundIndex = tasks.IndexOf(searchTitle);
+
+if (foundIndex == -1)
+{
+    Console.WriteLine("Задача не найдена");
+}
+else
+{
+    Console.WriteLine($"Первый индекс: {foundIndex}");
+}
+
+Console.WriteLine("\n>>> Итоговый список дел <<<\n");
+Console.WriteLine($"Количество задач: {tasks.Count}");
+PrintTasks(tasks);
 
 bool InsertTaskSafe(List<string> tasks, int index, string title)
 {
